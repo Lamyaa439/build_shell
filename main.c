@@ -23,6 +23,7 @@ int main(int ac, char **argv)
 			printf("\n");
 			return (-1);
 		}
+		/*allocate space to store a copy of the string read*/
 		lineptr_copy = malloc(sizeof(char) * char_read);
 		if (lineptr_copy == NULL)
 		{
@@ -33,9 +34,9 @@ int main(int ac, char **argv)
 		strcpy(lineptr_copy, lineptr);
 
 		/*split the string (lineptr) into an array of words*/
-		/* calculate the total number of tokens */
 		token = strtok(lineptr, delim);
 
+		/* calculate the total number of tokens */
 		while (token != NULL)
 		{
 			num_tokens++;
@@ -43,7 +44,7 @@ int main(int ac, char **argv)
 		}
 		num_tokens++;
 
-		/* Allocate space to hold the array of strings */
+		/* Allocate space to hold the array of strings (tokens).*/
 		argv = malloc(sizeof(char *) * num_tokens);
 
 		/* Store each token in the argv array */
@@ -57,10 +58,13 @@ int main(int ac, char **argv)
 			token = strtok(NULL, delim);
 		}
 		argv[i] = NULL;
+
+		/* execute the command */
+		execmd(argv);
 	}
 
-	free(argv);
+	/*free up allocated memory*/
 	free(lineptr);
-	free(lineptr_copy);/*free up allocated memory*/
+	free(lineptr_copy);
 	return (0);
 }
